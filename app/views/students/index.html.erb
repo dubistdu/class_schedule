@@ -1,0 +1,12 @@
+<h1>Class Schedule</h1>
+<% @students.each do |student| %>
+  <div>
+    <h2><%= student.first_name %> <%= student.last_name %></h2>
+    <% student.first_class_per_day.each do |day, session| %>
+      <div>
+        <%= day.to_s.capitalize %>: <%= session.name %> <%= session.start_time.strftime("%H:%M") %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
